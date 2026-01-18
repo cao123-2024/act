@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雷霆战机 - Thunder Fighter</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="starfield"></div>
+    
+    <div id="menuScreen" class="screen active">
+        <div class="glass-panel main-menu">
+            <h1 class="game-title">
+                <span class="title-glow">⚡</span>
+                雷霆战机
+                <span class="title-glow">⚡</span>
+            </h1>
+            <h2 class="game-subtitle">THUNDER FIGHTER</h2>
+            
+            <div class="menu-buttons">
+                <button class="jelly-button primary" id="createRoomBtn">
+                    <span class="button-content">创建房间</span>
+                </button>
+                <button class="jelly-button secondary" id="joinRoomBtn">
+                    <span class="button-content">加入房间</span>
+                </button>
+                <button class="jelly-button tertiary" id="rulesBtn">
+                    <span class="button-content">游戏规则</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="joinScreen" class="screen">
+        <div class="glass-panel">
+            <h2>加入房间</h2>
+            <div class="input-group">
+                <input type="text" id="roomCodeInput" placeholder="输入房间代码" maxlength="6">
+            </div>
+            <div class="menu-buttons">
+                <button class="jelly-button primary" id="joinBtn">
+                    <span class="button-content">加入</span>
+                </button>
+                <button class="jelly-button secondary" id="backFromJoinBtn">
+                    <span class="button-content">返回</span>
+                </button>
+            </div>
+            <div id="roomsList" class="rooms-list"></div>
+        </div>
+    </div>
+
+    <div id="lobbyScreen" class="screen">
+        <div class="glass-panel">
+            <h2>游戏大厅</h2>
+            <div class="room-info">
+                <div class="info-item">
+                    <span class="label">房间代码:</span>
+                    <span class="value" id="roomCode">------</span>
+                </div>
+            </div>
+            <div id="playersList" class="players-list"></div>
+            <div class="menu-buttons">
+                <button class="jelly-button primary" id="startGameBtn" disabled>
+                    <span class="button-content">开始游戏</span>
+                </button>
+                <button class="jelly-button secondary" id="leaveLobbyBtn">
+                    <span class="button-content">离开房间</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="rulesScreen" class="screen">
+        <div class="glass-panel rules-panel">
+            <h2>游戏规则</h2>
+            <div class="rules-content">
+                <div class="rule-section">
+                    <h3>🎮 基本操作</h3>
+                    <ul>
+                        <li><kbd>A</kbd> / <kbd>←</kbd> - 向左移动</li>
+                        <li><kbd>D</kbd> / <kbd>→</kbd> - 向右移动</li>
+                        <li><kbd>E</kbd> - 使用技能（2级解锁）</li>
+                        <li><kbd>Space</kbd> - 释放大招（3级解锁）</li>
+                    </ul>
+                </div>
+                <div class="rule-section">
+                    <h3>💰 经济系统</h3>
+                    <ul>
+                        <li>开局获得 50 金币</li>
+                        <li>消耗 50 金币购买初始战机</li>
+                        <li>击落小飞机 +10 金币</li>
+                        <li>击中敌方主机 +20 金币</li>
+                        <li>升级消耗：100 金币/级</li>
+                    </ul>
+                </div>
+                <div class="rule-section">
+                    <h3>⚔️ 战斗系统</h3>
+                    <ul>
+                        <li>主机初始血量：100</li>
+                        <li>被敌方攻击：-2 血</li>
+                        <li>被爆炸余波：-3 血</li>
+                        <li>被小飞机撞击：-10 血</li>
+                        <li>子弹碰撞会产生爆炸</li>
+                    </ul>
+                </div>
+                <div class="rule-section">
+                    <h3>📊 升级系统</h3>
+                    <ul>
+                        <li><strong>1级</strong>: 基础战机，向前射击</li>
+                        <li><strong>2级</strong>: 解锁巡航导弹技能（E键）</li>
+                        <li><strong>3级</strong>: 解锁大招系统</li>
+                        <li><strong>4级</strong>: 增加血量上限</li>
+                        <li><strong>5级+</strong>: 持续提升攻击力</li>
+                        <li><strong>最高10级</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="menu-buttons">
+                <button class="jelly-button primary" id="backFromRulesBtn">
+                    <span class="button-content">返回</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameScreen" class="screen">
+        <div class="hud">
+            <div class="hud-left">
+                <div class="stat-bar">
+                    <div class="stat-label">💰 金币</div>
+                    <div class="stat-value" id="coins">50</div>
+                </div>
+                <div class="stat-bar">
+                    <div class="stat-label">❤️ 血量</div>
+                    <div class="health-bar-container">
+                        <div class="health-bar" id="healthBar">
+                            <span id="healthText">100/100</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-bar">
+                    <div class="stat-label">⭐ 等级</div>
+                    <div class="stat-value" id="level">0</div>
+                </div>
+            </div>
+            
+            <div class="hud-center">
+                <div class="score-display" id="score">Score: 0</div>
+            </div>
+            
+            <div class="hud-right">
+                <div class="skill-display" id="skillDisplay">
+                    <div class="skill-item">
+                        <div class="skill-label">技能 [E]</div>
+                        <div class="skill-cooldown" id="skillCooldown">
+                            <div class="cooldown-bar" id="skillBar"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label">大招 [Space]</div>
+                        <div class="skill-cooldown ultimate">
+                            <div class="cooldown-bar ultimate" id="ultimateBar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-buttons">
+            <button class="jelly-button small" id="buyShipBtn">
+                <span class="button-content">购买战机 (50💰)</span>
+            </button>
+            <button class="jelly-button small" id="upgradeBtn" style="display: none;">
+                <span class="button-content">升级 (<span id="upgradeCost">100</span>💰)</span>
+            </button>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <div id="gameOverScreen" class="screen">
+        <div class="glass-panel">
+            <h2 id="gameOverTitle">游戏结束</h2>
+            <div class="game-over-stats">
+                <div class="stat-item">
+                    <span class="label">最终得分</span>
+                    <span class="value" id="finalScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">击杀数</span>
+                    <span class="value" id="finalKills">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">最高等级</span>
+                    <span class="value" id="finalLevel">0</span>
+                </div>
+            </div>
+            <div class="menu-buttons">
+                <button class="jelly-button primary" id="playAgainBtn">
+                    <span class="button-content">再来一局</span>
+                </button>
+                <button class="jelly-button secondary" id="mainMenuBtn">
+                    <span class="button-content">返回主菜单</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/particles.js"></script>
+    <script src="/js/network.js"></script>
+    <script src="/js/game.js"></script>
+</body>
+</html>
